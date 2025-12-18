@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-production',
-  imports: [],
+  imports: [RouterModule],
   templateUrl: './production.html',
-  styleUrl: './production.scss'
+  styleUrl: './production.scss',
 })
-export class Production {
-
-}
+export class Production {}

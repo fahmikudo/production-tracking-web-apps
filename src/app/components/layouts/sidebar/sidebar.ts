@@ -36,6 +36,12 @@ export class Sidebar {
         { icon: 'space_dashboard', label: 'Products', route: '/products' },
       ],
     },
+    {
+      icon: 'precision_manufacturing',
+      label: 'Production',
+      route: '/production',
+      subItems: [{ icon: 'view_kanban', label: 'Boards', route: '/boards' }],
+    },
     { icon: 'info', label: 'About', route: '/about' },
   ]);
 

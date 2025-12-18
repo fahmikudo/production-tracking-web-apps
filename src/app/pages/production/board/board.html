@@ -1,1 +1,62 @@
-<p>board works!</p>
+<div class="board-container">
+    <div class="board-header">
+        <h1>Production Board</h1>
+        <button mat-raised-button color="primary">
+            <mat-icon>add</mat-icon>
+            Add Task
+        </button>
+    </div>
+
+    <div class="board-columns">
+        <div class="board-column" *ngFor="let column of columns">
+            <div class="column-header">
+                <h2>{{ column.title }}</h2>
+                <span class="task-count">{{ column.tasks.length }}</span>
+            </div>
+
+            <div cdkDropList [id]="column.id" [cdkDropListData]="column.tasks"
+                [cdkDropListConnectedTo]="getConnectedLists()" (cdkDropListDropped)="drop($event)" class="task-list">
+                <mat-card class="task-card" *ngFor="let task of column.tasks" cdkDrag>
+                    <mat-card-header>
+                        <mat-card-title>{{ task.title }}</mat-card-title>
+                        <mat-card-subtitle>{{ task.name }}</mat-card-subtitle>
+                    </mat-card-header>
+
+                    <mat-card-content>
+                        <p class="task-description">{{ task.description }}</p>
+
+                        <div class="task-meta">
+                            <div class="meta-item">
+                                <mat-icon class="meta-icon">calendar_today</mat-icon>
+                                <span>{{ formatDate(task.start_date) }} - {{ formatDate(task.end_date) }}</span>
+                            </div>
+
+                            <div class="meta-item">
+                                <mat-icon class="meta-icon">shopping_bag</mat-icon>
+                                <span>{{ task.po_number }}</span>
+                            </div>
+
+                            <div class="meta-item">
+                                <mat-icon class="meta-icon">person</mat-icon>
+                                <span>{{ task.pic }}</span>
+                            </div>
+
+                            <div class="meta-item">
+                                <mat-icon class="meta-icon">info</mat-icon>
+                                <span>{{ task.status }}</span>
+                            </div>
+                        </div>
+
+                        <div class="task-footer">
+                            <mat-chip-set>
+                                <mat-chip>{{ task.label }}</mat-chip>
+                            </mat-chip-set>
+                        </div>
+                    </mat-card-content>
+
+                    <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                </mat-card>
+            </div>
+        </div>
+    </div>
+</div>
