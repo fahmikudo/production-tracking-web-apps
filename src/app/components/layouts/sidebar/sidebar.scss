@@ -1,0 +1,75 @@
+// GCP-style compact sidebar
+:host * {
+  transition: all 150ms ease-in-out;
+}
+
+.sidenav-header {
+  padding: 16px 8px 12px;
+  text-align: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  
+  > img {
+    border-radius: 100%;
+    object-fit: cover;
+    margin-bottom: 8px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .header-text {
+    height: 2.5rem;
+    overflow: hidden;
+
+    > h2 {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      font-weight: 500;
+    }
+
+    > p {
+      margin: 0;
+      font-size: 0.75rem;
+      color: rgba(0, 0, 0, 0.6);
+    }
+  }
+}
+
+.hide-header-text {
+  opacity: 0;
+  height: 0 !important;
+  margin: 0 !important;
+}
+
+/* Ensure collapsed class works properly */
+mat-nav-list.collapsed {
+  text-align: center;
+}
+
+mat-nav-list.collapsed app-menu-item {
+  display: block;
+  text-align: center;
+}
+
+/* GCP-style active menu items */
+a[mat-list-item].active {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: var(--primary-color);
+
+  mat-icon {
+    color: var(--primary-color);
+  }
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+  a[mat-list-item].active {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--primary-color);
+
+    mat-icon {
+      color: var(--primary-color);
+    }
+  }
+}

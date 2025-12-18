@@ -1,0 +1,28 @@
+// GCP-style compact menu items
+:host * {
+  transition: all 150ms ease-in-out;
+}
+
+.menu-item {
+  border-left: 3px solid;
+  border-left-color: rgba(0,0,0,0);
+  min-height: 44px !important;
+  height: 44px !important;
+  font-size: 0.875rem;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.selected-menu-item {
+  border-left-color: var(--primary-color);
+  background: rgba(0,0,0,0.06);
+  font-weight: 500;
+}
+
+.indented {
+  --mat-list-list-item-leading-icon-start-space: 40px;
+}

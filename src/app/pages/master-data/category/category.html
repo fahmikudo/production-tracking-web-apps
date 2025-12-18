@@ -1,0 +1,6 @@
+<div class="category-container">
+    <app-data-table [columns]="columns" [data]="data" [actions]="actions" searchPlaceholder="Cari kategori"
+        createButtonLabel="Buat Kategori" createButtonIcon="add" noDataMessage="Tidak ada kategori tersedia"
+        (create)="onCreate()">
+    </app-data-table>
+</div>

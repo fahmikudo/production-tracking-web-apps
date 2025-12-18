@@ -1,0 +1,56 @@
+<div class="dialog-container">
+    <div mat-dialog-title class="dialog-header">
+        <h2>{{ data.mode === 'create' ? 'Buat Kategori Baru' : data.mode === 'edit' ? 'Edit Kategori' : 'Detail
+            Kategori' }}</h2>
+        <button mat-icon-button mat-dialog-close class="close-button">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <mat-dialog-content class="dialog-content">
+        <form [formGroup]="categoryForm" class="category-form">
+            <mat-form-field appearance="outline" class="form-field">
+                <mat-label>Nama Kategori</mat-label>
+                <input matInput formControlName="name" placeholder="Masukkan nama kategori" />
+                <mat-error *ngIf="categoryForm.get('name')?.hasError('required')">
+                    Nama kategori wajib diisi
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field">
+                <mat-label>Deskripsi</mat-label>
+                <textarea matInput formControlName="description" rows="4"
+                    placeholder="Masukkan deskripsi kategori"></textarea>
+                <mat-error *ngIf="categoryForm.get('description')?.hasError('required')">
+                    Deskripsi wajib diisi
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field">
+                <mat-label>Status</mat-label>
+                <mat-select formControlName="status">
+                    <mat-option value="Active">Active</mat-option>
+                    <mat-option value="Inactive">Inactive</mat-option>
+                </mat-select>
+                <mat-error *ngIf="categoryForm.get('status')?.hasError('required')">
+                    Status wajib dipilih
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field" *ngIf="data.mode === 'edit'">
+                <mat-label>Jumlah Item</mat-label>
+                <input matInput type="number" formControlName="itemCount" placeholder="0" />
+            </mat-form-field>
+        </form>
+    </mat-dialog-content>
+
+    <mat-dialog-actions class="dialog-actions">
+        <button mat-button mat-dialog-close class="cancel-button">
+            {{ data.mode === 'view' ? 'Tutup' : 'Batal' }}
+        </button>
+        <button *ngIf="data.mode !== 'view'" mat-raised-button color="primary" (click)="onSubmit()"
+            [disabled]="!categoryForm.valid" class="submit-button">
+            {{ data.mode === 'create' ? 'Buat' : 'Simpan' }}
+        </button>
+    </mat-dialog-actions>
+</div>

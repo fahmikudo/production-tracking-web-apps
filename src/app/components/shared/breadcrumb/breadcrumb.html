@@ -1,0 +1,30 @@
+<nav class="breadcrumb" aria-label="breadcrumb">
+    @if (showHome) {
+    <a [routerLink]="homeRoute" class="breadcrumb-item">
+        {{ homeLabel }}
+    </a>
+    <span class="breadcrumb-separator">/</span>
+    }
+
+    @for (item of items; track item.label; let last = $last) {
+    @if (item.route && !last) {
+    <a [routerLink]="item.route" class="breadcrumb-item">
+        @if (item.icon) {
+        <span class="material-icons-outlined">{{ item.icon }}</span>
+        }
+        {{ item.label }}
+    </a>
+    } @else {
+    <span class="breadcrumb-item active">
+        @if (item.icon) {
+        <span class="material-icons-outlined">{{ item.icon }}</span>
+        }
+        {{ item.label }}
+    </span>
+    }
+
+    @if (!last) {
+    <span class="breadcrumb-separator">/</span>
+    }
+    }
+</nav>

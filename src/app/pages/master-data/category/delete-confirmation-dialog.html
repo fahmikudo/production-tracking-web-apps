@@ -1,0 +1,54 @@
+<div class="dialog-container">
+    <div mat-dialog-title class="dialog-header">
+        <div class="header-content">
+            <mat-icon class="warning-icon">warning</mat-icon>
+            <h2>Konfirmasi Hapus</h2>
+        </div>
+        <button mat-icon-button mat-dialog-close class="close-button">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <mat-dialog-content class="dialog-content">
+        <p class="warning-message">
+            Apakah Anda yakin ingin menghapus kategori ini? Tindakan ini tidak dapat dibatalkan.
+        </p>
+
+        <div class="category-details">
+            <div class="detail-row">
+                <span class="detail-label">Nama:</span>
+                <span class="detail-value">{{ data.category.name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Deskripsi:</span>
+                <span class="detail-value">{{ data.category.description }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Jumlah Item:</span>
+                <span class="detail-value">{{ data.category.itemCount }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Status:</span>
+                <span class="status-badge"
+                    [ngClass]="data.category.status === 'Active' ? 'status-active' : 'status-inactive'">
+                    {{ data.category.status }}
+                </span>
+            </div>
+        </div>
+
+        <div class="alert-box" *ngIf="data.category.itemCount > 0">
+            <mat-icon>info</mat-icon>
+            <span>Peringatan: Kategori ini memiliki {{ data.category.itemCount }} item yang terkait.</span>
+        </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions class="dialog-actions">
+        <button mat-button mat-dialog-close class="cancel-button">
+            Batal
+        </button>
+        <button mat-raised-button color="warn" [mat-dialog-close]="true" class="delete-button">
+            <mat-icon>delete</mat-icon>
+            Hapus
+        </button>
+    </mat-dialog-actions>
+</div>

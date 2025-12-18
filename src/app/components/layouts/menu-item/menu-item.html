@@ -1,0 +1,35 @@
+<a mat-list-item class="menu-item" [routerLink]="item().subItems ? null : item().route"
+  routerLinkActive="selected-menu-item" #rla="routerLinkActive" [activated]="rla.isActive" (click)="toggleSubMenu()"
+  [style.cursor]="'pointer'">
+  <mat-icon [fontSet]="rla.isActive ? 'material-icons' : 'material-icons-outlined'" matListItemIcon>{{ item().icon
+    }}</mat-icon>
+  @if (!sideNavCollapsed()) {
+  <span matListItemTitle>{{ item().label }}</span>
+  }
+
+  @if (item().subItems) {
+  <span matListItemMeta>
+    @if (subMenuOpen()) {
+    <mat-icon>expand_less</mat-icon>
+    } @else {
+    <mat-icon>expand_more</mat-icon>
+    }
+  </span>
+  }
+</a>
+
+@if (item().subItems && subMenuOpen()) {
+<div>
+  @for (subItem of item().subItems; track subItem.label) {
+  <a mat-list-item class="menu-item" [class.indented]="!sideNavCollapsed()"
+    [routerLink]="item().route + '/' + subItem.route" routerLinkActive #rla="routerLinkActive"
+    [activated]="rla.isActive">
+    <mat-icon [fontSet]="rla.isActive ? 'material-icons' : 'material-icons-outlined'" matListItemIcon>{{ subItem.icon
+      }}</mat-icon>
+    @if (!sideNavCollapsed()) {
+    <span matListItemTitle>{{ subItem.label }}</span>
+    }
+  </a>
+  }
+</div>
+}
