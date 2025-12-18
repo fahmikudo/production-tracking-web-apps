@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   CdkDragDrop,
   DragDropModule,
@@ -9,7 +9,9 @@ import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
+import { BoardDetail } from './board-detail/board-detail';
 
 interface Task {
   id: number;
@@ -38,6 +40,8 @@ interface Task {
   styleUrl: './board.scss',
 })
 export class Board {
+  private dialog = inject(MatDialog);
+
   columns = [
     { id: 'todo', title: 'To-Do', tasks: [] as Task[] },
     { id: 'in-progress', title: 'In-Progress', tasks: [] as Task[] },
@@ -127,6 +131,28 @@ export class Board {
       month: 'short',
       day: 'numeric',
       year: 'numeric',
+    });
+  }
+
+  openTaskDetail(task: Task): void {
+    const dialogRef = this.dialog.open(BoardDetail, {
+      width: '700px',
+      data: task,
+    });
+
+    dialogRef.afterClosed().subscribe((updatedTask) => {
+      if (updatedTask) {
+        // Find and update the task in the appropriate column
+        for (const column of this.columns) {
+          const taskIndex = column.tasks.findIndex(
+            (t) => t.id === updatedTask.id
+          );
+          if (taskIndex !== -1) {
+            column.tasks[taskIndex] = updatedTask;
+            break;
+          }
+        }
+      }
     });
   }
 }
